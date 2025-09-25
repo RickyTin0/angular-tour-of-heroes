@@ -3,14 +3,21 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
+import { HeroesComponent } from './heroes/heroes';
+
+import { FormsModule } from '@angular/forms';
+import { HeroDetail } from './hero-detail/hero-detail'; // <-- NgModel lives here
 
 @NgModule({
   declarations: [
-    App
+    App,
+    HeroesComponent,
+    HeroDetail
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    FormsModule
   ],
   providers: [
     provideBrowserGlobalErrorListeners()
