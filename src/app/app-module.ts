@@ -3,21 +3,29 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
-import { HeroesComponent } from './heroes/heroes';
+import { Heroes } from './heroes/heroes';
 
 import { FormsModule } from '@angular/forms';
-import { HeroDetail } from './hero-detail/hero-detail'; // <-- NgModel lives here
+import { HeroDetail } from './hero-detail/hero-detail';
+import { Messages } from './messages/messages';
+import { DashboardComponent } from './dashboard/dashboard'; // <-- NgModel lives here
+import { HttpClientModule } from '@angular/common/http';
+import { HeroSearch } from './hero-search/hero-search';
 
 @NgModule({
   declarations: [
     App,
-    HeroesComponent,
-    HeroDetail
+    Heroes,
+    HeroDetail,
+    Messages,
+    DashboardComponent,
+    HeroSearch
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    FormsModule
+    FormsModule,
+    HttpClientModule,
   ],
   providers: [
     provideBrowserGlobalErrorListeners()

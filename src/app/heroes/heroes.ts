@@ -1,35 +1,40 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 
-import {
-  /* . . . */
-  NgFor,
-  NgIf,
-  UpperCasePipe,
-  /* . . . */
-} from '@angular/common';
-
-
+import { Heros } from '../heros';
 import { Hero } from '../hero';
-import {HEROES} from '../mock-heroes';
-import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-heroes',
-  standalone: true,
+  standalone: false,
   templateUrl: './heroes.html',
-  styleUrl: './heroes.css',
-  imports: [
-    NgFor,
-    FormsModule,
-    NgIf,
-    UpperCasePipe,
-  ],
+  styleUrl: './heroes.css'
 })
-export class HeroesComponent {
-  heroes = HEROES;
-  selectedHero?: Hero;
-  
-  onSelect(hero: Hero): void {
-  this.selectedHero = hero;
-}
+
+export class Heroes implements OnInit{
+ heroes: Heros[] = [];
+
+ constructor(private hero: Hero) { }
+
+ ngOnInit(): void {
+  this.getHeroes();
+  }
+
+  getHeroes(): void {
+  this.hero.getHeroes()
+      .subscribe(heroes => this.heroes = heroes);
+  }
+
+  add(name: string): void {
+    name = name.trim();
+    if (!name) { return; }
+    this.hero.addHero({ name } as Heros)
+      .subscribe(hero => {
+        this.heroes.push(hero);
+    });
+  }
+
+  delete(heros: Heros): void {
+    this.heroes = this.heroes.filter(h => h !== heros);
+    this.hero.deleteHero(heros.id).subscribe();
+  }
 }
